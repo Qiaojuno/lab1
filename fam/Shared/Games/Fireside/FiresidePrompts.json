@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "category": "growingUp",
+    "text": "Growing up, who was most likely to burn the toast and pretend it was meant to be like that?"
+  },
+  {
+    "id": 2,
+    "category": "growingUp",
+    "text": "Growing up, who was most likely to get us lost on a \"shortcut\"?"
+  },
+  {
+    "id": 3,
+    "category": "growingUp",
+    "text": "Growing up, who was most likely to fall asleep first on the sofa?"
+  },
+  {
+    "id": 4,
+    "category": "growingUp",
+    "text": "Growing up, who was most likely to eat the last biscuit and deny everything?"
+  },
+  {
+    "id": 5,
+    "category": "growingUp",
+    "text": "Growing up, who was most likely to be told off by a teacher — and for what?"
+  },
+  {
+    "id": 6,
+    "category": "parentAsPerson",
+    "text": "What was your first job, and what was the worst part of it?"
+  },
+  {
+    "id": 7,
+    "category": "parentAsPerson",
+    "text": "What did you want to be when you were my age?"
+  },
+  {
+    "id": 8,
+    "category": "parentAsPerson",
+    "text": "What was your favourite song at my age — and did you actually like it, or just pretend to?"
+  },
+  {
+    "id": 9,
+    "category": "parentAsPerson",
+    "text": "Who was your best friend growing up, and what trouble did you two get into?"
+  },
+  {
+    "id": 10,
+    "category": "parentAsPerson",
+    "text": "What's something you're proud of that I probably don't know about?"
+  },
+  {
+    "id": 11,
+    "category": "parentAsPerson",
+    "text": "What was your first car, and what was wrong with it?"
+  },
+  {
+    "id": 12,
+    "category": "parentAsPerson",
+    "text": "How did you and Mum/Dad actually meet — the real version, not the polite one?"
+  },
+  {
+    "id": 13,
+    "category": "everyday",
+    "text": "What did you have for lunch today, and was it a good decision?"
+  },
+  {
+    "id": 14,
+    "category": "everyday",
+    "text": "What's the best meal you've ever made, and what's the worst?"
+  },
+  {
+    "id": 15,
+    "category": "everyday",
+    "text": "What food did you hate as a kid that you love now — or still hate?"
+  },
+  {
+    "id": 16,
+    "category": "everyday",
+    "text": "What's in your fridge right now that should probably be thrown out?"
+  },
+  {
+    "id": 17,
+    "category": "everyday",
+    "text": "What are you watching at the moment, and is it actually good?"
+  },
+  {
+    "id": 18,
+    "category": "everyday",
+    "text": "What's the most useful thing in your kitchen?"
+  },
+  {
+    "id": 19,
+    "category": "hypothetical",
+    "text": "If you could have dinner with anyone, living or dead, who would it be and why?"
+  },
+  {
+    "id": 20,
+    "category": "hypothetical",
+    "text": "If you won the lottery tomorrow, what's the first silly thing you'd buy?"
+  },
+  {
+    "id": 21,
+    "category": "hypothetical",
+    "text": "If you could live anywhere for a year, where would you go?"
+  },
+  {
+    "id": 22,
+    "category": "hypothetical",
+    "text": "If you had to eat one meal for the rest of your life, what would it be?"
+  },
+  {
+    "id": 23,
+    "category": "hypothetical",
+    "text": "If you could swap lives with anyone in the family for a day, who would it be?"
+  },
+  {
+    "id": 24,
+    "category": "hypothetical",
+    "text": "If you were a contestant on a cooking show, what would you cook — and would you survive the first round?"
+  },
+  {
+    "id": 25,
+    "category": "smallDisclosure",
+    "text": "What's something small that made you laugh today?"
+  },
+  {
+    "id": 26,
+    "category": "smallDisclosure",
+    "text": "What's something you're looking forward to this week?"
+  },
+  {
+    "id": 27,
+    "category": "smallDisclosure",
+    "text": "What's a song that always puts you in a good mood?"
+  },
+  {
+    "id": 28,
+    "category": "smallDisclosure",
+    "text": "What's the best advice you ever got — and did you take it?"
+  },
+  {
+    "id": 29,
+    "category": "smallDisclosure",
+    "text": "What's something you were wrong about recently?"
+  },
+  {
+    "id": 30,
+    "category": "smallDisclosure",
+    "text": "What's one thing you'd like to do together sometime — no pressure, just an idea?"
+  }
+]

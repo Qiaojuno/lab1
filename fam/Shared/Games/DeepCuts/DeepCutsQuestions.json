@@ -1,0 +1,488 @@
+{
+  "about": "Deep Cuts question bank. All 40 questions are original. Rarity tiers are EDITORIAL ESTIMATES of how commonly people give each answer (tier 1 = most common, tier 6 = rarest), not measured data; tune them freely. Each question has six tier arrays. Inside an entry, 'Canonical|alias|alias' - the canonical text is what everyone sees in the results. Optional 'drop' lists a trailing word a guess may add or leave off (e.g. 'cheddar cheese' or 'royal' for 'Royal blue').",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Name a fruit you’d put in a fruit salad",
+      "tiers": [
+        ["Strawberry", "Banana", "Grape", "Apple"],
+        ["Pineapple", "Watermelon", "Blueberry", "Orange"],
+        ["Mango|Mangoes", "Kiwi|Kiwifruit|Kiwi fruit", "Cantaloupe|Rockmelon|Muskmelon", "Peach", "Honeydew|Honeydew melon"],
+        ["Raspberry", "Cherry", "Pear", "Mandarin|Mandarin orange|Clementine|Tangerine"],
+        ["Papaya", "Blackberry", "Pomegranate|Pomegranate seeds"],
+        ["Lychee|Litchi|Lichee", "Passion fruit|Passionfruit", "Dragon fruit|Dragonfruit|Pitaya", "Star fruit|Starfruit|Carambola", "Guava"]
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Name a pizza topping",
+      "tiers": [
+        ["Pepperoni", "Cheese|Extra cheese", "Mushroom", "Sausage|Italian sausage"],
+        ["Pineapple", "Onion|Red onion", "Green pepper|Bell pepper|Pepper", "Olive|Black olive", "Ham"],
+        ["Bacon", "Tomato|Tomatoes", "Spinach", "Chicken", "Jalapeño"],
+        ["Ground beef|Beef|Hamburger", "Basil", "Anchovy", "Garlic"],
+        ["Artichoke|Artichoke hearts", "Feta", "Banana pepper", "Prosciutto"],
+        ["Sun-dried tomato|Sun-dried tomatoes|Sun dried tomato|Sun dried tomatoes|Sundried tomatoes", "Arugula|Rocket", "Corn"]
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "Name a green vegetable",
+      "tiers": [
+        ["Broccoli", "Lettuce", "Peas|Green peas", "Spinach"],
+        ["Cucumber", "Green beans|String beans", "Celery", "Kale"],
+        ["Zucchini|Courgette", "Asparagus", "Brussels sprouts|Brussel sprouts|Brussels sprout|Brussel sprout", "Cabbage", "Green pepper|Bell pepper"],
+        ["Avocado", "Edamame", "Bok choy|Bok choi|Pak choi", "Snow peas|Snap peas|Sugar snap peas"],
+        ["Artichoke", "Okra", "Leek", "Arugula|Rocket", "Green onion|Scallion|Spring onion"],
+        ["Kohlrabi", "Swiss chard|Chard", "Collard greens|Collards"]
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "Name a kind of cheese",
+      "drop": ["cheese"],
+      "tiers": [
+        ["Cheddar", "Mozzarella", "Swiss|Emmental|Emmentaler", "Parmesan|Parmigiano|Parmigiano Reggiano"],
+        ["Brie", "Feta", "American", "Cream cheese", "Gouda"],
+        ["Blue cheese|Blue", "Provolone", "Monterey Jack|Jack|Pepper Jack", "Goat cheese|Goat|Chevre", "Cottage cheese"],
+        ["Ricotta", "Camembert", "Havarti", "Gruyère", "Halloumi"],
+        ["Manchego", "Stilton", "Gorgonzola"],
+        ["Limburger", "Paneer", "Wensleydale"]
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "Name something people eat for breakfast",
+      "tiers": [
+        ["Eggs|Scrambled eggs|Fried eggs", "Cereal", "Toast", "Pancakes", "Bacon"],
+        ["Oatmeal|Porridge|Oats", "Waffles", "Yogurt|Yoghurt", "Bagel", "Fruit"],
+        ["French toast", "Sausage", "Muffin", "Hash browns", "Croissant"],
+        ["Smoothie|Smoothies", "Granola", "Omelette|Omelet"],
+        ["Breakfast burrito", "Eggs Benedict", "Avocado toast"],
+        ["Congee|Rice porridge|Jook", "Kippers", "Shakshuka", "Leftover pizza|Cold pizza|Pizza"]
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "Name a type of pasta",
+      "tiers": [
+        ["Spaghetti", "Macaroni|Mac and cheese|Macaroni and cheese", "Penne", "Lasagna|Lasagne"],
+        ["Fettuccine|Fettucine|Fettuccini|Fettucini", "Ravioli", "Linguine|Linguini", "Rigatoni"],
+        ["Bow tie|Bow ties|Bowtie|Farfalle", "Tortellini", "Rotini|Fusilli|Spirals", "Shells|Conchiglie|Pasta shells", "Angel hair|Capellini"],
+        ["Ziti", "Gnocchi", "Orzo", "Cannelloni"],
+        ["Orecchiette", "Pappardelle", "Tagliatelle", "Manicotti"],
+        ["Bucatini", "Vermicelli", "Radiatori", "Cavatappi"]
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "Name a herb or spice",
+      "tiers": [
+        ["Pepper|Black pepper", "Salt", "Cinnamon", "Oregano"],
+        ["Basil", "Garlic|Garlic powder", "Paprika", "Parsley", "Cumin"],
+        ["Thyme", "Rosemary", "Ginger", "Nutmeg", "Chili powder|Chilli powder|Chili|Chilli"],
+        ["Turmeric", "Cilantro|Coriander", "Dill", "Sage"],
+        ["Cayenne|Cayenne pepper", "Cloves", "Bay leaf|Bay leaves"],
+        ["Saffron", "Cardamom", "Star anise|Anise", "Tarragon"]
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "Name something you’d put on a burger",
+      "tiers": [
+        ["Ketchup", "Cheese", "Lettuce", "Tomato|Tomatoes"],
+        ["Pickles", "Onion", "Mustard", "Mayo|Mayonnaise"],
+        ["Bacon", "Relish", "BBQ sauce|Barbecue sauce|Barbecue|BBQ", "Hot sauce", "Jalapeño"],
+        ["Mushrooms", "Avocado|Guacamole", "Fried onions|Onion rings|Crispy onions", "Burger sauce|Special sauce|Thousand Island"],
+        ["Egg|Fried egg", "Pineapple", "Coleslaw|Slaw", "Chili"],
+        ["Peanut butter", "Beetroot|Beets|Beet", "Kimchi", "Sriracha"]
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "Name a country in South America",
+      "tiers": [
+        ["Brazil", "Argentina"],
+        ["Chile", "Peru", "Colombia|Columbia"],
+        ["Venezuela", "Ecuador"],
+        ["Bolivia", "Uruguay", "Paraguay"],
+        ["Guyana"],
+        ["Suriname|Surinam", "French Guiana", "Falkland Islands|Falklands"]
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "Name a country that shares a border with France",
+      "tiers": [
+        ["Spain", "Germany", "Italy"],
+        ["Belgium", "Switzerland"],
+        ["Luxembourg"],
+        ["Monaco"],
+        ["Andorra"],
+        ["Brazil", "Suriname|Surinam", "Netherlands|Holland"]
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "Name a planet or dwarf planet in our solar system",
+      "tiers": [
+        ["Earth", "Mars"],
+        ["Jupiter", "Saturn"],
+        ["Venus", "Pluto"],
+        ["Mercury", "Neptune"],
+        ["Uranus"],
+        ["Ceres", "Eris", "Haumea", "Makemake"]
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "Name a city in Italy",
+      "tiers": [
+        ["Rome|Roma", "Venice|Venezia"],
+        ["Milan|Milano", "Florence|Firenze", "Naples|Napoli"],
+        ["Pisa", "Verona", "Turin|Torino"],
+        ["Bologna", "Genoa|Genova", "Palermo", "Siena"],
+        ["Sorrento", "Amalfi", "Bari", "Como", "Positano", "Trieste"],
+        ["Lucca", "Assisi", "Catania", "Parma", "Modena", "Cagliari"]
+      ]
+    },
+    {
+      "id": "q13",
+      "prompt": "Name something you’d see at an airport",
+      "tiers": [
+        ["Plane|Airplane|Aeroplane|Jet", "Luggage|Suitcase|Bags|Baggage", "Security|Security line|TSA"],
+        ["Pilot", "Flight attendant|Stewardess|Steward", "Gate", "Runway"],
+        ["Control tower|Air traffic control|Tower", "Baggage claim|Carousel|Luggage carousel", "Departures board|Departure board|Arrivals board|Flight board", "Duty free|Duty-free shop", "Passport"],
+        ["Metal detector|Body scanner", "Moving walkway|Moving sidewalk|Travelator", "Check-in desk|Check-in|Check in|Check-in counter|Ticket counter", "Boarding pass", "Customs"],
+        ["Luggage cart|Baggage cart|Trolley|Luggage trolley", "Jet bridge|Jetway|Air bridge", "Windsock|Wind sock", "Neck pillow|Travel pillow"],
+        ["Baggage tug|Tug", "Fuel truck|Fuel tanker", "Sniffer dog|Beagle|Dog"]
+      ]
+    },
+    {
+      "id": "q14",
+      "prompt": "Name something you’d find at the beach",
+      "tiers": [
+        ["Sand", "Water|Ocean|Sea", "Shells|Seashells|Seashell", "Waves"],
+        ["Umbrella|Beach umbrella|Parasol", "Towel|Beach towel", "Sunscreen|Sunblock|Suncream|Sun cream", "Seagull|Gull"],
+        ["Sandcastle|Sand castle", "Crab", "Lifeguard", "Bucket and spade|Bucket|Spade|Pail|Shovel", "Surfboard|Surfer"],
+        ["Seaweed", "Rocks|Pebbles", "Volleyball|Beach volleyball", "Ice cream", "Sunglasses"],
+        ["Driftwood", "Starfish|Sea star", "Jellyfish", "Tide pool|Rock pool"],
+        ["Sea glass|Beach glass", "Sand dollar", "Lighthouse"]
+      ]
+    },
+    {
+      "id": "q15",
+      "prompt": "Name an animal you’d see at the zoo",
+      "tiers": [
+        ["Lion", "Elephant", "Giraffe", "Monkey"],
+        ["Tiger", "Zebra", "Penguin", "Bear|Polar bear|Grizzly bear|Brown bear"],
+        ["Gorilla", "Hippo|Hippopotamus", "Kangaroo", "Panda|Giant panda", "Rhino|Rhinoceros"],
+        ["Flamingo|Flamingoes", "Chimpanzee|Chimp", "Cheetah", "Crocodile|Alligator"],
+        ["Meerkat", "Sloth", "Orangutan", "Red panda"],
+        ["Okapi", "Tapir", "Capybara", "Komodo dragon"]
+      ]
+    },
+    {
+      "id": "q16",
+      "prompt": "Name a farm animal",
+      "tiers": [
+        ["Cow|Cattle", "Pig", "Chicken|Hen", "Horse"],
+        ["Sheep|Lamb", "Goat", "Duck"],
+        ["Turkey", "Donkey", "Rooster", "Goose|Geese"],
+        ["Llama", "Alpaca", "Rabbit|Bunny", "Bull"],
+        ["Mule", "Pony", "Barn cat|Cat", "Sheepdog|Dog|Farm dog|Border collie"],
+        ["Ox|Oxen", "Emu", "Water buffalo|Buffalo", "Guinea fowl", "Bee|Honeybee"]
+      ]
+    },
+    {
+      "id": "q17",
+      "prompt": "Name a creature that lives in the ocean",
+      "tiers": [
+        ["Shark", "Whale|Blue whale", "Dolphin", "Fish"],
+        ["Octopus|Octopuses|Octopi", "Jellyfish", "Starfish|Sea star", "Crab"],
+        ["Sea turtle|Turtle", "Seal", "Stingray|Ray|Manta ray", "Lobster", "Clownfish|Clown fish"],
+        ["Squid|Giant squid", "Seahorse|Sea horse", "Orca|Killer whale", "Eel|Moray eel", "Sea urchin|Urchin"],
+        ["Anglerfish|Angler fish|Angler", "Narwhal", "Walrus|Walruses"],
+        ["Nautilus", "Sea cucumber", "Anemone|Sea anemone", "Coral"]
+      ]
+    },
+    {
+      "id": "q18",
+      "prompt": "Name a bird that can’t fly (extinct ones count)",
+      "tiers": [
+        ["Penguin", "Ostrich"],
+        ["Emu", "Chicken|Hen"],
+        ["Kiwi", "Dodo"],
+        ["Cassowary"],
+        ["Rhea", "Turkey"],
+        ["Kākāpō|Kakapo", "Takahē|Takahe", "Great auk", "Moa", "Steamer duck", "Flightless cormorant|Galapagos cormorant", "Weka", "Elephant bird"]
+      ]
+    },
+    {
+      "id": "q19",
+      "prompt": "Name an animal with stripes",
+      "tiers": [
+        ["Zebra", "Tiger"],
+        ["Skunk", "Bee|Bumblebee|Honeybee"],
+        ["Raccoon|Racoon", "Chipmunk", "Clownfish|Clown fish"],
+        ["Lemur|Ring-tailed lemur", "Badger", "Tabby cat|Tabby|Cat", "Wasp|Yellowjacket"],
+        ["Okapi", "Striped hyena|Hyena", "Tapir|Baby tapir", "Zebrafish|Zebra fish|Zebra danio"],
+        ["Numbat", "Bongo", "Zebra shark", "Thylacine|Tasmanian tiger", "Angelfish", "Garter snake"]
+      ]
+    },
+    {
+      "id": "q20",
+      "prompt": "Name an insect or creepy-crawly",
+      "tiers": [
+        ["Ant", "Fly|Housefly|House fly", "Bee|Honeybee|Bumblebee", "Spider"],
+        ["Butterfly", "Ladybug|Ladybird|Lady bug", "Mosquito|Mosquitoes", "Beetle"],
+        ["Cockroach|Roach", "Grasshopper", "Dragonfly", "Caterpillar", "Moth"],
+        ["Cricket", "Wasp", "Firefly|Lightning bug", "Termite"],
+        ["Praying mantis|Mantis", "Stick insect|Stick bug|Walking stick", "Centipede", "Earwig"],
+        ["Cicada", "Silverfish", "Weevil", "Water strider|Pond skater"]
+      ]
+    },
+    {
+      "id": "q21",
+      "prompt": "Name a shade of blue",
+      "drop": ["blue"],
+      "tiers": [
+        ["Navy|Navy blue", "Sky blue", "Light blue", "Baby blue"],
+        ["Royal blue", "Turquoise", "Dark blue", "Teal"],
+        ["Aqua|Aquamarine", "Cyan", "Indigo", "Midnight blue"],
+        ["Cobalt", "Powder blue", "Periwinkle", "Denim"],
+        ["Cerulean", "Sapphire", "Azure", "Electric blue"],
+        ["Ultramarine", "Prussian blue", "Cornflower", "Robin’s egg|Robins egg|Robin egg", "Steel blue"]
+      ]
+    },
+    {
+      "id": "q22",
+      "prompt": "Name an animal people keep as a pet",
+      "tiers": [
+        ["Dog|Puppy", "Cat|Kitten", "Fish|Goldfish"],
+        ["Hamster", "Rabbit|Bunny", "Bird|Parrot|Budgie|Budgies|Budgerigar|Parakeet", "Guinea pig"],
+        ["Turtle|Tortoise", "Snake", "Lizard|Gecko|Bearded dragon", "Mouse|Mice"],
+        ["Gerbil", "Ferret", "Horse|Pony", "Rat"],
+        ["Hedgehog", "Chinchilla", "Hermit crab", "Frog"],
+        ["Axolotl", "Tarantula", "Pig|Mini pig|Pot-bellied pig", "Chicken|Hen"]
+      ]
+    },
+    {
+      "id": "q23",
+      "prompt": "Name something you’d find in a kitchen drawer",
+      "tiers": [
+        ["Fork", "Spoon", "Knife|Knives", "Cutlery|Silverware|Utensils"],
+        ["Spatula", "Scissors", "Whisk", "Can opener|Tin opener"],
+        ["Ladle", "Tongs", "Peeler|Vegetable peeler|Potato peeler", "Measuring spoons|Measuring cups", "Bottle opener|Corkscrew"],
+        ["Rubber bands|Rubber band|Elastic bands", "Tape|Scotch tape", "Batteries", "Aluminum foil|Aluminium foil|Tin foil|Foil", "Plastic wrap|Cling film|Saran wrap"],
+        ["Twist ties|Twist tie", "Chopsticks", "Pizza cutter", "Garlic press", "Grater|Cheese grater"],
+        ["Melon baller", "Birthday candles|Candles"]
+      ]
+    },
+    {
+      "id": "q24",
+      "prompt": "Name something you’d find in a bathroom",
+      "tiers": [
+        ["Toilet", "Toothbrush", "Soap|Hand soap|Bar of soap", "Towel", "Toilet paper|Toilet roll|TP"],
+        ["Shower", "Sink", "Bathtub|Tub|Bath", "Mirror", "Toothpaste"],
+        ["Shampoo", "Hair dryer|Hairdryer|Blow dryer", "Plunger", "Bath mat|Bathmat"],
+        ["Razor", "Comb|Hairbrush|Brush", "Shower curtain", "Floss|Dental floss", "Bathroom scale|Scale|Scales"],
+        ["Rubber duck|Rubber ducky", "Cotton swabs|Q-tips|Qtips|Cotton buds", "Loofah|Luffa|Sponge", "Medicine cabinet"],
+        ["Bidet", "Air freshener"]
+      ]
+    },
+    {
+      "id": "q25",
+      "prompt": "Name a piece of furniture",
+      "tiers": [
+        ["Couch|Sofa", "Chair", "Table", "Bed"],
+        ["Dresser|Chest of drawers", "Desk", "Bookshelf|Bookcase|Shelf|Shelves", "Coffee table"],
+        ["Nightstand|Night stand|Bedside table", "Recliner|Armchair|La-Z-Boy|Lazy Boy", "Stool|Bar stool", "Ottoman|Footstool"],
+        ["Wardrobe|Armoire", "Bench", "Cabinet|China cabinet", "TV stand|Entertainment center|Entertainment centre"],
+        ["Futon", "Rocking chair", "Hutch|Sideboard|Buffet", "Bunk bed"],
+        ["Chaise longue|Chaise lounge|Chaise", "Hope chest|Blanket chest|Trunk", "Hammock", "Davenport|Chesterfield"]
+      ]
+    },
+    {
+      "id": "q26",
+      "prompt": "Name something you’d find in a toolbox",
+      "tiers": [
+        ["Hammer", "Screwdriver", "Wrench|Spanner"],
+        ["Nails", "Screws", "Pliers", "Tape measure|Measuring tape"],
+        ["Saw|Hacksaw", "Duct tape|Tape|Electrical tape", "Allen key|Allen wrench|Hex key", "Level|Spirit level"],
+        ["Drill|Power drill", "Utility knife|Utility knives|Box cutter|Stanley knife", "Flashlight|Torch", "Socket set|Sockets|Socket wrench"],
+        ["Sandpaper", "Pencil|Carpenter’s pencil", "Zip ties|Zip tie|Cable ties|Cable tie", "Vise grips|Locking pliers"],
+        ["Stud finder", "Chisel", "Wire strippers", "Mallet", "Bolts|Nuts and bolts|Washers"]
+      ]
+    },
+    {
+      "id": "q27",
+      "prompt": "Name a kitchen appliance",
+      "tiers": [
+        ["Fridge|Refrigerator", "Microwave", "Stove|Oven|Range|Cooker", "Toaster"],
+        ["Dishwasher", "Blender", "Coffee maker|Coffeemaker|Coffee machine|Keurig", "Kettle|Electric kettle"],
+        ["Freezer", "Air fryer|Airfryer", "Mixer|Stand mixer|Hand mixer|KitchenAid", "Toaster oven"],
+        ["Slow cooker|Crock-Pot|Crock pot", "Food processor", "Rice cooker", "Instant Pot|Pressure cooker"],
+        ["Waffle iron|Waffle maker", "Espresso machine", "Juicer", "Can opener|Electric can opener"],
+        ["Bread maker|Bread machine", "Garbage disposal|Waste disposal|Disposal", "Ice cream maker", "Popcorn maker|Popcorn machine", "Dehydrator|Food dehydrator"]
+      ]
+    },
+    {
+      "id": "q28",
+      "prompt": "Name something that has buttons",
+      "tiers": [
+        ["Shirt", "Remote|Remote control|TV remote", "Phone|Cell phone|Telephone", "Keyboard"],
+        ["Elevator|Lift", "Calculator", "Coat|Jacket", "Microwave", "Game controller|Controller|Video game controller"],
+        ["Doorbell", "Jeans|Pants|Trousers", "Washing machine|Washer", "Cardigan|Sweater", "Mouse|Computer mouse"],
+        ["Vending machine", "ATM|Cash machine|Bank machine", "Camera", "Car|Car radio|Steering wheel", "Teddy bear|Stuffed animal"],
+        ["Crosswalk|Crosswalk button|Pedestrian crossing", "Accordion"],
+        ["Gingerbread man", "Snowman", "Pinball machine", "Belly button|Belly"]
+      ]
+    },
+    {
+      "id": "q29",
+      "prompt": "Name a kind of tree",
+      "drop": ["tree"],
+      "tiers": [
+        ["Oak", "Pine", "Maple", "Palm"],
+        ["Birch", "Willow|Weeping willow", "Cherry|Cherry blossom", "Apple"],
+        ["Redwood|Sequoia|Giant sequoia", "Fir|Douglas fir|Christmas tree", "Spruce", "Elm", "Cedar"],
+        ["Aspen", "Ash", "Cypress", "Magnolia"],
+        ["Sycamore", "Beech", "Eucalyptus|Gum", "Baobab"],
+        ["Ginkgo|Gingko", "Larch", "Jacaranda", "Monkey puzzle"]
+      ]
+    },
+    {
+      "id": "q30",
+      "prompt": "Name a flower",
+      "tiers": [
+        ["Rose", "Daisy", "Tulip", "Sunflower"],
+        ["Lily", "Dandelion", "Orchid", "Daffodil"],
+        ["Lavender", "Carnation", "Hydrangea", "Poppy", "Violet"],
+        ["Peony", "Lilac", "Marigold", "Iris|Irises", "Chrysanthemum|Mum|Mums"],
+        ["Hibiscus", "Magnolia", "Petunia"],
+        ["Snapdragon", "Bird of paradise", "Forget-me-not|Forget me not", "Edelweiss"]
+      ]
+    },
+    {
+      "id": "q31",
+      "prompt": "Name a kind of weather",
+      "tiers": [
+        ["Rain|Rainy|Raining", "Snow|Snowy|Snowing", "Sunny|Sun|Sunshine", "Wind|Windy"],
+        ["Cloudy|Clouds|Overcast", "Thunderstorm|Storm|Thunder|Lightning", "Fog|Foggy", "Hail"],
+        ["Sleet", "Tornado|Tornadoes", "Hurricane|Typhoon|Cyclone", "Blizzard", "Drizzle"],
+        ["Heat wave|Heatwave", "Frost|Frosty", "Humid|Humidity|Muggy", "Mist|Misty"],
+        ["Freezing rain|Ice storm", "Drought", "Monsoon", "Rainbow"],
+        ["Graupel", "Dust storm|Sandstorm|Haboob", "Polar vortex", "Squall"]
+      ]
+    },
+    {
+      "id": "q32",
+      "prompt": "Name something you might see in the night sky",
+      "tiers": [
+        ["Moon|Full moon", "Stars"],
+        ["Planets", "Shooting star|Meteor|Meteor shower", "Airplane|Plane"],
+        ["Big Dipper|Little Dipper|Plough", "Northern lights|Aurora|Aurora borealis", "Satellite", "Clouds"],
+        ["Constellation", "Milky Way", "Comet", "Fireworks", "North Star|Polaris"],
+        ["Venus|Evening star|Morning star", "Mars", "Orion|Orion’s belt", "Space station|ISS|International Space Station", "Bats"],
+        ["Eclipse|Lunar eclipse", "Owl", "Jupiter", "Drone"]
+      ]
+    },
+    {
+      "id": "q33",
+      "prompt": "Name a sport played with a ball",
+      "tiers": [
+        ["Soccer|Association football", "Football|American football|Canadian football|Gridiron", "Basketball", "Baseball"],
+        ["Tennis", "Volleyball", "Golf", "Bowling|Ten-pin bowling|Tenpin bowling"],
+        ["Rugby", "Cricket", "Softball", "Ping pong|Ping-pong|Table tennis", "Dodgeball"],
+        ["Handball", "Water polo", "Lacrosse", "Pickleball", "Pool|Billiards|Snooker"],
+        ["Polo", "Croquet", "Netball", "Bocce|Lawn bowls|Lawn bowling|Pétanque"],
+        ["Jai alai", "Sepak takraw", "Hurling"]
+      ]
+    },
+    {
+      "id": "q34",
+      "prompt": "Name a Winter Olympic sport",
+      "tiers": [
+        ["Hockey|Ice hockey", "Figure skating|Skating|Ice skating"],
+        ["Skiing|Alpine skiing|Downhill skiing|Downhill", "Snowboarding", "Speed skating"],
+        ["Bobsled|Bobsleigh", "Curling", "Ski jumping|Ski jump"],
+        ["Luge", "Cross-country skiing|Cross country skiing|Cross-country|Cross country", "Biathlon", "Short track|Short track speed skating"],
+        ["Skeleton", "Moguls|Freestyle skiing|Aerials", "Slalom|Giant slalom", "Halfpipe|Half pipe|Snowboard halfpipe"],
+        ["Nordic combined", "Super-G|Super G", "Ski mountaineering|Skimo", "Ice dancing|Ice dance"]
+      ]
+    },
+    {
+      "id": "q35",
+      "prompt": "Name a board game",
+      "tiers": [
+        ["Monopoly", "Chess", "Scrabble", "Checkers|Draughts"],
+        ["Clue|Cluedo", "Snakes and Ladders|Snakes & Ladders|Chutes and Ladders|Chutes & Ladders", "Sorry!", "Candy Land|Candyland"],
+        ["Risk", "Battleship", "Connect Four|Connect 4", "The Game of Life|Game of Life|Life", "Trivial Pursuit"],
+        ["Catan|Settlers of Catan", "Backgammon", "Guess Who?", "Operation"],
+        ["Ticket to Ride", "Mouse Trap|Mousetrap", "Stratego", "Parcheesi|Ludo|Pachisi", "Othello|Reversi"],
+        ["Go|Weiqi|Baduk", "Mahjong|Mahjongg|Mah-jongg", "Pandemic"]
+      ]
+    },
+    {
+      "id": "q36",
+      "prompt": "Name a card game",
+      "tiers": [
+        ["Go Fish", "Poker", "Uno", "Solitaire|Klondike"],
+        ["Crazy Eights|Crazy 8s|Crazy 8", "War", "Blackjack|21|Twenty-one", "Rummy|Gin rummy|Gin"],
+        ["Hearts", "Old Maid", "Bridge", "Spades"],
+        ["Euchre", "Cribbage|Crib", "Spoons", "Slapjack|Egyptian Ratscrew|Egyptian Rat Screw", "Speed|Spit"],
+        ["Canasta", "President|Presidents", "Skip-Bo|Skip Bo", "Cheat|I Doubt It"],
+        ["Pinochle", "Whist", "Hanafuda", "Durak"]
+      ]
+    },
+    {
+      "id": "q37",
+      "prompt": "Name a musical instrument",
+      "tiers": [
+        ["Piano|Keyboard", "Guitar|Electric guitar|Acoustic guitar", "Drums|Drum kit"],
+        ["Violin|Fiddle", "Flute", "Trumpet", "Saxophone|Sax"],
+        ["Clarinet", "Cello", "Harp", "Ukulele|Uke", "Trombone"],
+        ["Tuba", "Harmonica", "Banjo", "Xylophone", "Bass|Bass guitar|Double bass"],
+        ["French horn|Horn", "Oboe", "Accordion", "Bagpipes"],
+        ["Bassoon", "Sitar", "Didgeridoo", "Triangle"]
+      ]
+    },
+    {
+      "id": "q38",
+      "prompt": "Name a nursery rhyme",
+      "tiers": [
+        ["Twinkle Twinkle Little Star|Twinkle Twinkle", "Humpty Dumpty", "Mary Had a Little Lamb"],
+        ["Baa Baa Black Sheep|Baa Baa", "Jack and Jill", "Hickory Dickory Dock|Hickory Dickory", "Itsy Bitsy Spider|Itsy Bitsy|Incy Wincy Spider|Eensy Weensy Spider"],
+        ["Old MacDonald|Old McDonald|Old MacDonald Had a Farm", "Row Row Row Your Boat|Row Your Boat", "Hey Diddle Diddle", "London Bridge|London Bridge Is Falling Down", "Three Blind Mice"],
+        ["Little Miss Muffet|Miss Muffet", "Little Bo Peep|Little Bo-Peep|Bo Peep", "Ring Around the Rosie|Ring Around the Rosy|Ring a Ring o’ Roses", "Rock-a-bye Baby|Rock a Bye Baby", "Pat-a-Cake|Pat a Cake|Patty Cake|Patty-cake"],
+        ["Mary Mary Quite Contrary", "Old Mother Hubbard", "Jack Be Nimble", "Pop Goes the Weasel", "Hot Cross Buns"],
+        ["Sing a Song of Sixpence", "Georgie Porgie", "Little Jack Horner"]
+      ]
+    },
+    {
+      "id": "q39",
+      "prompt": "Name a superhero",
+      "tiers": [
+        ["Superman", "Batman", "Spider-Man|Spider Man", "Wonder Woman"],
+        ["Iron Man|Ironman", "Hulk|Incredible Hulk", "Captain America", "Thor"],
+        ["Black Panther", "The Flash|Flash", "Wolverine", "Aquaman", "Black Widow"],
+        ["Green Lantern", "Captain Marvel", "Ant-Man|Ant Man", "Robin", "Doctor Strange|Dr. Strange"],
+        ["Hawkeye", "Storm", "Supergirl"],
+        ["Mr. Incredible|Mister Incredible", "Shazam", "Mighty Mouse", "Underdog"]
+      ]
+    },
+    {
+      "id": "q40",
+      "prompt": "Name a fairy tale character",
+      "tiers": [
+        ["Cinderella", "Snow White", "Little Red Riding Hood|Red Riding Hood|Little Red", "Goldilocks"],
+        ["Rapunzel", "Sleeping Beauty|Aurora|Briar Rose", "Big Bad Wolf|Wolf|Wolves", "Prince Charming|Prince"],
+        ["Hansel|Hansel and Gretel", "Gretel", "Jack|Jack and the Beanstalk", "Rumpelstiltskin|Rumplestiltskin", "Three Little Pigs|Little pig|Pig"],
+        ["Fairy Godmother", "Pinocchio", "Evil Queen|Wicked Queen|Wicked Stepmother|Stepmother", "Gingerbread Man", "Little Mermaid|Ariel"],
+        ["Thumbelina", "Puss in Boots", "Ugly Duckling", "Beauty and the Beast|Belle|Beast"],
+        ["Snow Queen", "Seven Dwarfs|Seven Dwarves|Dwarfs|Dwarves|Dopey|Grumpy", "Baba Yaga"]
+      ]
+    }
+  ]
+}
