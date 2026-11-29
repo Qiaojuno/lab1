@@ -18,7 +18,7 @@ final class TurnTimer {
     /// `key` must be unique per turn, e.g. "\(roundID).\(myID).\(phase)".
     init(limit: TimeInterval, key: String) {
         self.limit = limit
-        self.key = "hf.turn." + key
+        self.key = TurnTimer.keyPrefix + key
         self.remaining = limit
     }
 
@@ -35,6 +35,7 @@ final class TurnTimer {
             startedAt = Date()
             defaults.set(startedAt, forKey: key)
         }
+        remaining = max(0, limit - Date().timeIntervalSince(startedAt))
         isRunning = true
         task = Task { @MainActor [weak self] in
             while !Task.isCancelled {
@@ -56,6 +57,32 @@ final class TurnTimer {
         task?.cancel()
         task = nil
         isRunning = false
+    }
+
+    /// The turn is over: stop and forget the saved start time. `elapsed` stays readable.
+    func clear() {
+        stop()
+        UserDefaults.standard.removeObject(forKey: key)
+    }
+
+    // MARK: Saved start times
+
+    static let keyPrefix = "hf.turn."
+
+    /// Forget one turn's start time. `key` is the same value passed to `init(limit:key:)`.
+    static func clear(key: String) {
+        UserDefaults.standard.removeObject(forKey: keyPrefix + key)
+    }
+
+    /// Drop start times older than `days` (rounds are only kept for 14 days anyway),
+    /// plus anything under the prefix that isn't a date.
+    static func prune(olderThan days: Int = 14, now: Date = .now) {
+        let defaults = UserDefaults.standard
+        let cutoff = now.addingTimeInterval(-Double(days) * 86_400)
+        for (key, value) in defaults.dictionaryRepresentation() where key.hasPrefix(keyPrefix) {
+            if let started = value as? Date, started >= cutoff { continue }
+            defaults.removeObject(forKey: key)
+        }
     }
 }
 

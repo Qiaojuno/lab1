@@ -58,7 +58,8 @@ struct FirewordsPlayView: View {
         self.session = session
         self.onFinish = onFinish
         let answer = FirewordsGame.answer(seed: session.round.seed)
-        _board = State(initialValue: FirewordsBoard(answer: answer))
+        let saved = FirewordsProgressStore.load(roundID: session.round.roundID, userID: session.context.myID)
+        _board = State(initialValue: FirewordsBoard(answer: answer, saved: saved))
         _timer = State(initialValue: TurnTimer(
             limit: FirewordsGame.info.turnSeconds,
             key: "\(session.round.roundID).\(session.context.myID).play"
@@ -151,6 +152,13 @@ struct FirewordsPlayView: View {
         let t = self.timer
         let s = self.session
         let done = self.onFinish
+        // Restored a finished board (closed during the last flip): just send it.
+        if b.isOver {
+            timer.start()   // reads the saved start time, so the score uses the real clock
+            timer.stop()
+            FirewordsPlayView.finish(board: b, timer: t, session: s, onFinish: done)
+            return
+        }
         timer.onExpire = { [weak b, weak t, weak s] in
             guard let b, let t, let s else { return }
             b.expire()
@@ -160,7 +168,12 @@ struct FirewordsPlayView: View {
     }
 
     private func pressEnter() {
-        switch board.enter(words: FirewordsWords.shared) {
+        let outcome = board.enter(words: FirewordsWords.shared)
+        if outcome == .scored || outcome == .solved || outcome == .failed {
+            FirewordsProgressStore.save(board.guessWords, roundID: session.round.roundID,
+                                        userID: session.context.myID)
+        }
+        switch outcome {
         case .rejected:
             if let message = board.toast {
                 UIAccessibility.post(notification: .announcement, argument: message)
@@ -200,6 +213,8 @@ struct FirewordsPlayView: View {
                                         guessesUsed: board.guesses.count,
                                         remaining: timer.remaining)
         session.submit(board.entry, score: score, elapsed: timer.elapsed)
+        timer.clear()
+        FirewordsProgressStore.clear(roundID: session.round.roundID, userID: session.context.myID)
     }
 
     static func praise(forGuesses count: Int) -> String {

@@ -9,6 +9,7 @@ final class MessagesViewController: MSMessagesAppViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        TurnTimer.prune()
         let host = UIHostingController(rootView: ExtensionRootView(model: model))
         addChild(host)
         host.view.frame = view.bounds

@@ -252,9 +252,17 @@ struct SketchyDrawPhase: View {
         submitted = true
         packFailed = false
         let setup = SketchySetup(v: SketchySetup.version, w: sealed, n: SketchyWords.parts(of: word), d: drawing)
+        let elapsed = timer.elapsed
+        SketchyDrawPhase.discardDraft(keys)
+        session.submitAsHost(setup: setup, entry: SketchyEntry.drawer, score: 0, elapsed: elapsed)
+    }
+
+    /// Forgets this phone's in-progress drawing and draw clock for the round.
+    @MainActor
+    static func discardDraft(_ keys: SketchyKeys) {
         let defaults = UserDefaults.standard
         defaults.removeObject(forKey: keys.drawProgress)
         defaults.removeObject(forKey: keys.drawStarted)
-        session.submitAsHost(setup: setup, entry: SketchyEntry.drawer, score: 0, elapsed: timer.elapsed)
+        TurnTimer.clear(key: keys.drawTimer)
     }
 }

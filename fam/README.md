@@ -28,3 +28,9 @@ A daily game lands in the family's fam group chat. Everyone plays inside the bub
 - Keep the fam chat **unnamed** so the host's daily send lands in it.
 - `fam.app` in bubble URLs is a placeholder domain.
 - Not compiled yet — expect a first-build fix pass.
+
+## Status (handoff milestone 3 done by code review, not yet built)
+- Firewords: in-progress guesses saved per round on this phone and restored on reopen (no fresh board while the clock runs).
+- Sketchy: if someone else already drew this round, you always get GUESS and your unsent drawing is discarded.
+- Fireside: quiet "Skip this one" under Share, before time runs out.
+- TurnTimer: `clear()` / `clear(key:)` after each submitted turn; `prune()` on launch drops start times older than 14 days.

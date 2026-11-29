@@ -49,7 +49,7 @@ final class ContactPickerPresenter: NSObject, CNContactPickerDelegate {
             if let phone = contact.phoneNumbers.first?.value.stringValue {
                 return Picked(name: name, handle: phone)
             }
-            if let email = contact.emailAddresses.first.map({ String($0.value) }) {
+            if let email = contact.emailAddresses.first.map({ $0.value as String }) {
                 return Picked(name: name, handle: email)
             }
             return nil

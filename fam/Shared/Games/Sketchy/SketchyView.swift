@@ -13,7 +13,9 @@ struct SketchyView: View {
 
     private var phase: Phase {
         if session.hasPlayed || session.isHost { return .reveal }
-        return session.round.hostData == nil ? .draw : .guess
+        // Someone else already drew (two people opened at once): I guess, even mid-draw.
+        if session.round.hostID != nil || session.round.hostData != nil { return .guess }
+        return .draw
     }
 
     var body: some View {

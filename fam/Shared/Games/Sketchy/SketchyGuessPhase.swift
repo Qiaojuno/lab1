@@ -50,6 +50,8 @@ struct SketchyGuessPhase: View {
             }
         }
         .onAppear {
+            // Lost the race to draw: throw away any drawing I'd started for this round.
+            SketchyDrawPhase.discardDraft(keys)
             if started && loaded != nil { resume() }
         }
         .onDisappear { timer.stop() }
@@ -243,6 +245,7 @@ struct SketchyGuessPhase: View {
         let defaults = UserDefaults.standard
         defaults.removeObject(forKey: keys.guessStarted)
         defaults.removeObject(forKey: keys.wrongGuesses)
+        TurnTimer.clear(key: keys.guessTimer)
         session.submit(
             SketchyEntry.guesser(solved: solved, seconds: used, wrong: wrong),
             score: SketchyGame.guessScore(solved: solved, secondsLeft: secondsLeft),

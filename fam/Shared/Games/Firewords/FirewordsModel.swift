@@ -139,6 +139,30 @@ enum FirewordsTiming {
     }
 }
 
+// MARK: - In-progress guesses (this phone only, never sent)
+
+/// Guesses so far, saved per round so closing and reopening mid-game restores the board
+/// (the clock keeps running meanwhile, like Deep Cuts and Sketchy).
+enum FirewordsProgressStore {
+    static func key(roundID: String, userID: String) -> String {
+        "hf.firewords.progress." + String(roundID.prefix(80)) + "." + String(userID.prefix(80))
+    }
+
+    static func load(roundID: String, userID: String) -> [String] {
+        let saved = UserDefaults.standard.stringArray(forKey: key(roundID: roundID, userID: userID)) ?? []
+        return Array(saved.prefix(FirewordsGame.maxGuesses))
+    }
+
+    static func save(_ guesses: [String], roundID: String, userID: String) {
+        UserDefaults.standard.set(Array(guesses.prefix(FirewordsGame.maxGuesses)),
+                                  forKey: key(roundID: roundID, userID: userID))
+    }
+
+    static func clear(roundID: String, userID: String) {
+        UserDefaults.standard.removeObject(forKey: key(roundID: roundID, userID: userID))
+    }
+}
+
 // MARK: - Board (local play state, never sent)
 
 enum FirewordsOutcome {
@@ -165,8 +189,24 @@ final class FirewordsBoard {
     @ObservationIgnored private var toastToken: Int = 0
     @ObservationIgnored var didSubmit: Bool = false
 
-    init(answer: String) {
+    /// `saved` replays guesses from an earlier sitting (see `FirewordsProgressStore`), so
+    /// reopening mid-game keeps the board instead of handing out fresh guesses.
+    init(answer: String, saved: [String] = []) {
         self.answer = Array(answer.uppercased())
+        for word in saved.prefix(FirewordsGame.maxGuesses) {
+            let letters = Array(word.uppercased())
+            guard !isOver, letters.count == FirewordsGame.wordLength else { continue }
+            let rowMarks = FirewordsScorer.marks(guess: letters, answer: self.answer)
+            guesses.append(letters)
+            marks.append(rowMarks)
+            if rowMarks.allSatisfy({ $0 == .correct }) {
+                solved = true
+                isOver = true
+            } else if guesses.count >= FirewordsGame.maxGuesses {
+                isOver = true
+            }
+        }
+        revealedRows = guesses.count
     }
 
     var canType: Bool { !isOver && !isRevealing }

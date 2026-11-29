@@ -86,6 +86,19 @@ struct FiresidePlayView: View {
                 .buttonStyle(HFPrimaryButtonStyle())
                 .disabled(!canShare)
                 .opacity(canShare ? 1 : 0.4)
+                // Some questions land hard. Skipping is quiet and always allowed.
+                Button {
+                    skip()
+                } label: {
+                    Text("Skip this one")
+                        .font(HF.Typeface.caption)
+                        .foregroundStyle(HF.Palette.textSecondary)
+                        .frame(maxWidth: .infinity, minHeight: HF.minTap)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isLocked)
+                .accessibilityHint("Skips today's question. You'll still see everyone's answers.")
             }
         }
     }
@@ -191,10 +204,11 @@ struct FiresidePlayView: View {
         submit(FiresideEntry(text: clean), elapsed: timer.elapsed)
     }
 
+    /// From the time's-up card or the quiet "Skip this one" link (clock still running).
     private func skip() {
         guard !didSubmit else { return }
         timer.stop()
-        submit(.skip, elapsed: timer.limit)
+        submit(.skip, elapsed: timer.elapsed)
     }
 
     private func submit(_ entry: FiresideEntry, elapsed: TimeInterval) {
@@ -203,5 +217,6 @@ struct FiresidePlayView: View {
         fieldFocused = false
         timer.onExpire = {}
         session.submit(entry, score: 0, elapsed: elapsed)
+        timer.clear()
     }
 }

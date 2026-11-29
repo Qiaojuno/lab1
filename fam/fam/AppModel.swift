@@ -16,6 +16,7 @@ final class AppModel {
     private var store: FamStore { FamStore.shared }
 
     init() {
+        TurnTimer.prune()
         let d = FamStore.shared.data
         data = d
         if d.myName.isEmpty {

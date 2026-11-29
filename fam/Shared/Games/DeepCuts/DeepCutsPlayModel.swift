@@ -149,6 +149,9 @@ final class DeepCutsPlayModel {
             e: Int(totalSeconds.rounded())
         )
         session.submit(entry, score: entry.baseScore, elapsed: totalSeconds)
+        for i in 0..<questions.count {
+            TurnTimer.clear(key: "\(session.round.roundID).\(session.context.myID).q\(i)")
+        }
     }
 
     private static func makeTimer(index: Int, session: GameSession) -> TurnTimer {
