@@ -139,8 +139,6 @@ private struct CompactRoundCard: View {
 /// Works in the compact panel; tapping a tile expands and starts that game.
 private struct ChatHomeView: View {
     let model: ExtensionModel
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: HF.Space.s), count: 3)
-
     var body: some View {
         let myID = FamStore.shared.data.myID
         let todays = model.todaysRounds
@@ -162,53 +160,11 @@ private struct ChatHomeView: View {
                     Label("Random game", systemImage: "dice.fill")
                 }
                 .buttonStyle(HFPrimaryButtonStyle())
-                LazyVGrid(columns: columns, spacing: HF.Space.m) {
-                    ForEach(model.menuGames) { id in
-                        Button { model.play(id) } label: {
-                            GameMenuTile(info: GameCatalog.info(id), playedToday: playedToday.contains(id))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
+                GameMenuGrid(games: model.menuGames, playedToday: playedToday) { model.play($0) }
             }
             .padding(HF.Space.m)
         }
         .scrollIndicators(.hidden)
-    }
-}
-
-/// One square in the menu: the looping preview on the game's colour, name underneath.
-private struct GameMenuTile: View {
-    let info: GameInfo
-    let playedToday: Bool
-
-    var body: some View {
-        VStack(spacing: 6) {
-            GamePreview(id: info.id, tint: info.tint)
-                .aspectRatio(1, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(Color.black, lineWidth: 3)
-                )
-                .overlay(alignment: .topTrailing) {
-                    if playedToday {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 18, weight: .bold))
-                            .foregroundStyle(.white, HF.Palette.success)
-                            .padding(6)
-                    }
-                }
-            Text(info.title)
-                .font(.system(size: 14, weight: .heavy, design: .rounded))
-                .foregroundStyle(HF.Palette.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(playedToday ? "\(info.title), played today" : info.title)
-        .accessibilityAddTraits(.isButton)
     }
 }
 

@@ -12,6 +12,9 @@ final class AppModel {
     var data: FamData
     var family: [ContactPickerPresenter.Picked] = []
     var alert: String?
+    /// The "Pick today's game" sheet. `pickingSlot` is the reminder's slot, if one opened it.
+    var isPickingGame = false
+    var pickingSlot: Int?
 
     private var store: FamStore { FamStore.shared }
 
@@ -53,6 +56,13 @@ final class AppModel {
 
     var allSentToday: Bool { todaySentCount >= familyState.gamesPerDay }
 
+    /// The menu's tiles: games the family has switched on, in catalog order.
+    var menuGames: [GameID] {
+        let enabled = familyState.enabledGames
+        let on = enabled.isEmpty ? GameID.allCases : enabled
+        return GameID.allCases.filter { on.contains($0) }
+    }
+
     private func latestDay(_ thread: ThreadRecord) -> String {
         thread.rounds.values.map(\.day).max() ?? ""
     }
@@ -87,8 +97,15 @@ final class AppModel {
 
     // MARK: - Host send flow
 
-    /// Opens the send sheet with the family pre-filled and the next game of the day attached.
-    func sendNextGame(slot requested: Int? = nil) {
+    /// Opens the game menu (from Home or a reminder tap).
+    func pickGame(slot: Int? = nil) {
+        pickingSlot = slot
+        isPickingGame = true
+    }
+
+    /// Opens the send sheet with the family pre-filled and the chosen game attached.
+    /// `game` nil = the seeded random pick.
+    func sendNextGame(slot requested: Int? = nil, game: GameID? = nil) {
         guard isHost, !data.recipients.isEmpty else {
             alert = "Pick your family first."
             return
@@ -106,12 +123,12 @@ final class AppModel {
         var fam = FamilyLedger.fold(existing?.family ?? FamilyState(),
                                     rounds: existing.map { Array($0.rounds.values) } ?? [],
                                     participants: participants)
-        let roundID = RoundFactory.roundID(threadID: threadID, day: today, slot: slot)
+        let roundID = RoundFactory.roundID(threadID: threadID, day: today, slot: slot, game: game)
         let round: RoundState
         if let known = existing?.rounds[roundID] {
             round = known
         } else {
-            round = RoundFactory.makeRound(threadID: threadID, day: today, slot: slot, family: fam)
+            round = RoundFactory.makeRound(threadID: threadID, day: today, slot: slot, family: fam, game: game)
             fam.recentGames.append(round.gameID)
             fam.recentGames = Array(fam.recentGames.suffix(6))
         }

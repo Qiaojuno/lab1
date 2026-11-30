@@ -24,12 +24,12 @@ struct FamApp: App {
         }
     }
 
-    /// Tapping a host reminder lands straight on the send sheet.
+    /// Tapping a host reminder lands on the game menu; picking a game opens the send sheet.
     private func openSendSheet(_ slot: Int) {
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 400_000_000)   // let the window finish appearing
             model.refresh()
-            model.sendNextGame(slot: slot)
+            model.pickGame(slot: slot >= 0 ? slot : nil)
         }
     }
 }
@@ -76,6 +76,10 @@ struct AppRootView: View {
             case .memberReady: MemberReadyStep(model: model)
             case .home: HomeView(model: model)
             }
+        }
+        .sheet(isPresented: $model.isPickingGame) {
+            GameMenuSheet(model: model)
+                .preferredColorScheme(.dark)
         }
         .alert("fam", isPresented: Binding(get: { model.alert != nil },
                                                 set: { if !$0 { model.alert = nil } })) {

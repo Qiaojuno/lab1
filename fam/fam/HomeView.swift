@@ -89,8 +89,16 @@ private struct HostTodayCard: View {
             Text(model.allSentToday ? "Today's games are out." : "Send today's game to the family.")
                 .font(HF.Typeface.cardCopy)
                 .foregroundStyle(.white)
-            Button(model.allSentToday ? "Send a bonus game" : "Send to family") { model.sendNextGame() }
-                .buttonStyle(HFPrimaryButtonStyle(tint: .black.opacity(0.35)))
+            HStack(spacing: HF.Space.s) {
+                Button(model.allSentToday ? "Pick a bonus game" : "Pick a game") { model.pickGame() }
+                    .buttonStyle(HFPrimaryButtonStyle(tint: .black.opacity(0.35)))
+                Button { model.sendNextGame() } label: {
+                    Label("Random", systemImage: "dice.fill")
+                }
+                .buttonStyle(HFPrimaryButtonStyle(tint: .black.opacity(0.2)))
+                .frame(maxWidth: 140)
+                .accessibilityLabel("Send a random game")
+            }
         }
         .padding(HF.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -198,6 +206,44 @@ private struct FamilySettings: View {
                     .font(HF.Typeface.caption)
                     .foregroundStyle(HF.Palette.textSecondary)
             }
+        }
+    }
+}
+
+/// "Pick today's game": the same grid as the chat drawer. Picking one opens the send sheet.
+struct GameMenuSheet: View {
+    let model: AppModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HF.Space.m) {
+                Text("Pick today's game")
+                    .font(HF.Typeface.display)
+                    .foregroundStyle(HF.Palette.textPrimary)
+                Text("It goes to the fam chat. Everyone plays on their own time.")
+                    .font(HF.Typeface.body)
+                    .foregroundStyle(HF.Palette.textSecondary)
+                Button { send(nil) } label: {
+                    Label("Random game", systemImage: "dice.fill")
+                }
+                .buttonStyle(HFPrimaryButtonStyle())
+                GameMenuGrid(games: model.menuGames) { send($0) }
+            }
+            .padding(HF.Space.l)
+        }
+        .background(HF.Palette.background.ignoresSafeArea())
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+
+    /// Close the sheet first; the Messages send sheet can't present over a dismissing sheet.
+    private func send(_ game: GameID?) {
+        let slot = model.pickingSlot
+        dismiss()
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            model.sendNextGame(slot: slot, game: game)
         }
     }
 }
