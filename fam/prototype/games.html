@@ -12,6 +12,7 @@
    LAYOUT top bar, board hero, three rails of cards; a game opens full screen in its own colour */
 :root{color-scheme:dark;--bg:#1c1c1e;--ink:#fff;--line:#1b1b1b;--paper:#fffaf0;--go:#ffd23f}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:800 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -193,6 +194,15 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .a-flip{animation:flip 2s ease-in-out infinite}@keyframes flip{0%,55%,100%{transform:scaleY(1)}65%{transform:scaleY(.08)}75%{transform:scaleY(1)}}
 .msgbtn{background:var(--go);color:#1b1b1b;border:3px solid #1b1b1b;font:400 15px 'Lilita One',sans-serif;border-radius:999px;padding:5px 12px}
 @media(prefers-reduced-motion:reduce){[class^="a-"]{animation:none!important}}
+.typing{align-self:flex-start;background:#e9e9eb;border-radius:19px;padding:11px 14px;display:flex;gap:5px}
+.typing i{width:8px;height:8px;border-radius:50%;background:#9a9aa0;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.gb .gi .res-badge{position:absolute;right:8px;bottom:8px;font:400 15px 'Lilita One',sans-serif;background:var(--go);border:2px solid #1b1b1b;border-radius:8px;padding:1px 8px;color:#1b1b1b}
+.taps{align-self:flex-end;font-size:12px;color:#8e8e93;margin:-2px 6px 2px 0}
+.msgbtn .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#f0453a;color:#fff;font:800 12px Nunito,sans-serif;margin-left:6px;padding:0 5px}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+
 
 </style>
 
@@ -349,11 +359,12 @@ function finish(S,g,rows,opt={}){
   const me=rows.find(r=>r.id==='you');const won=me&&me.score===best&&!opt.noWin;
   const winners=sorted.filter(r=>r.score===best).map(r=>FAM[r.id].n);
   if(!st.played[g.id]){if(won)st.rolls++;st.played[g.id]=won?'Won':'Played';save()}
+  afterGame(g,won,me?me.detail:'');
   const head=opt.head||(won?'You win!':`${winners.join(' & ')} ${winners.length>1?'win':'wins'}`);
   S.innerHTML=`${opt.top||''}<div class="out banner pop">${esc(head)}</div>${won?`<div class="panel" style="display:flex;align-items:center;gap:12px"><div class="bigdie">${pip(6)}</div><div><b>+1 board roll</b><div class="small">Every daily win earns a roll on the family board.</div></div></div>`:''}
   <div class="res">${sorted.map(r=>`<div class="rrow ${r.score===best&&!opt.noWin?'win':''}">${r.score===best&&!opt.noWin?`<span class="crown">${crown}</span>`:''}${av(r.id)}<div class="who"><b>${FAM[r.id].n}</b><span>${esc(r.detail)}</span></div><div class="pts">${opt.fmt?opt.fmt(r.score):r.score}</div></div>`).join('')}</div>
-  ${opt.after||''}<div class="row" style="margin-top:18px"><button class="btn go" id="toBoard">Family board</button><button class="btn" id="toHub">More games</button></div>`;
-  chips();$('toBoard').onclick=()=>open('board');$('toHub').onclick=close;
+  ${opt.after||''}<div class="row" style="margin-top:18px"><button class="btn go" id="toBoard">Family board</button><button class="btn" id="toHub">More games</button><button class="btn" id="toChat">Family chat</button></div>`;
+  chips();$('toBoard').onclick=()=>open('board');$('toHub').onclick=close;$('toChat').onclick=()=>{close();msgOpen()};
 }
 
 /* --- Cursed Cam --- */
@@ -531,21 +542,64 @@ function board(){
 }
 
 
+
+/* ---------- family replies after a game ---------- */
+const LINES={
+ cursed:(w,d)=>[['dad','the sandal stays. it is a lifestyle'],['jess','dad why is there a SOCK'],['mom','I voted for the sandal and I would do it again']],
+ guess:(w,d)=>w?[['dad','how did you know that'],['mom','he has ordered that since 1998']]:[['dad','grilled cheese and a milkshake. obviously'],['jess','who orders a milkshake at 2am'],['mom','your father, that is who']],
+ same:(w,d)=>w?[['mom','pepperoni gang'],['jess','pineapple is valid and I will die on this hill']]:[['dad',`"${d}"?? on a pizza??`],['mom','honestly I kind of want to try it'],['jess','finally someone else is a stray']],
+ likely:(w,d)=>[['dad','I got lost ONE time'],['mom','it was 45 minutes'],['jess','we found him in the tire aisle eating a sample']],
+ odd:(w,d)=>w?[['dad','breakfast was a GREAT clue'],['jess','it was not'],['mom','your poker face needs work']]:[['dad','nobody suspected a thing'],['mom','I knew it was you'],['jess','mom you voted for me']],
+ nocap:(w,d)=>w?[['mom','ok you are all that and a bag of chips'],['jess','what does that even mean'],['dad','it means you are the best. like your dad']]:[['dad','it means you are great. like your dad'],['jess','cringe (affectionate)'],['mom','Thursday is our turn, be nice']],
+ dice:(w,d)=>w?[['dad','these dice are rigged'],['mom','rematch tomorrow'],['jess','dad lost to a full house of feelings']]:[['dad','small straight king'],['jess','dad stop gloating'],['mom','he has been gloating since breakfast']],
+ tiles:(w,d)=>w?[['dad',`"${d}"?? I got CAST. I am retiring`],['mom','how is that a word'],['jess','it is in the dictionary mom']]:[['jess','NECTAR was right there'],['mom','I found CRANES and felt very clever'],['dad','CAST. I stand by it']],
+ words:(w,d)=>[['jess','got it in 3 btw'],['mom','HONEY took me 4, no comment'],['dad','who picks these words']],
+ deep:(w,d)=>w?[['dad','you went deeper than TUBA??'],['mom','I said cow. I panicked'],['jess','respect']]:[['dad','nobody else said TUBA'],['mom','I said cow. I panicked'],['jess','harp felt so rare at the time']],
+ then:(w,d)=>[['mom','$1.99 felt right to me'],['dad','it was $2.32 and the fries were extra'],['jess','$3.80?? I thought burgers always cost a lot']],
+ sketch:(w,d)=>w?[['mom','finally someone sees my art'],['dad','12 seconds. still the fastest'],['jess','it looked like a ghost tbh']]:[['mom','it was a SNOWMAN'],['jess','it looked like a ghost tbh'],['dad','I got it in 12 seconds, just saying']],
+ emoji:(w,d)=>w?[['mom','ok I will make the next one harder'],['jess','first try for me btw'],['dad','hakuna matata']]:[['mom','the lion and the crown!!'],['jess','first try for me btw'],['dad','hakuna matata']]
+};
+let chatQueue=[],chatBusy=false,unread=0;const chatTimers=[];
+function afterGame(g,won,detail){
+  chatLog.push({k:'r',from:'you',id:g.id,won,detail});
+  const lines=(LINES[g.id]||(()=>[]))(won,String(detail).slice(0,30));
+  chatQueue.push(...lines.map(([from,text])=>({from,text})));
+  chatQueue.push({tap:true,text:won?'Mom and Dad loved this':'Mom loved this'});
+  unread+=lines.length;badge();
+  if(!$('msgv').hidden)runChat();
+}
+function badge(){const b=$('toMsg');b.innerHTML='See it in Messages'+(unread?`<span class="badge">${unread}</span>`:'')}
+function runChat(){
+  if(chatBusy||!chatQueue.length)return;chatBusy=true;
+  const next=()=>{const m=chatQueue.shift();if(!m){chatBusy=false;return}
+    if(m.tap){chatLog.push({k:'tap',text:m.text});msgRender();chatTimers.push(setTimeout(next,300));return}
+    const ty={k:'typing',from:m.from};chatLog.push(ty);msgRender();
+    chatTimers.push(setTimeout(()=>{const i=chatLog.indexOf(ty);chatLog.splice(i<0?chatLog.length:i,i<0?0:1,{k:'t',from:m.from,text:m.text});unread=Math.max(0,unread-1);badge();msgRender();chatTimers.push(setTimeout(next,500))},900+Math.min(1200,m.text.length*22)));};
+  chatTimers.push(setTimeout(next,700));
+}
 /* ---------- in Messages ---------- */
 const AN={cursed:'pop',guess:'bob',same:'bob',likely:'pop',odd:'wig',nocap:'wig',dice:'roll',tiles:'bob',words:'flip',deep:'sink',then:'wig',sketch:'wig',emoji:'pop'};
 let chatLog=[{k:'t',from:'mom',text:'Dinner was a disaster lol'},{k:'t',from:'dad',text:'We do not speak of the lasagna'},{k:'g',from:'mom',id:'same'}];
 function bubble(m){const g=GAMES.find(x=>x.id===m.id);const me=m.from==='you';
   return `${me?'':`<div class="from">${FAM[m.from].n}</div>`}<button class="gb ${me?'me':''}" data-open="${g.id}" aria-label="Open ${g.t}"><div class="gi" style="--c:${g.c}"><span class="tag">fam</span><svg viewBox="0 0 200 170" aria-hidden="true">${ART[g.id]}</svg></div><div class="gc">${me?(m.random?`Random pick: ${g.t}`:`Let's play ${g.t}`):`${FAM[m.from].n} played ${g.t}`}<span>${me?'0 of 4 played':'1 of 4 played'} · tap to play</span></div></button>`}
+function result(m){const g=GAMES.find(x=>x.id===m.id);
+  return `<button class="gb me" data-open="${g.id}" aria-label="Open ${g.t} results"><div class="gi" style="--c:${g.c}"><span class="tag">fam</span><svg viewBox="0 0 200 170" aria-hidden="true">${ART[g.id]}</svg>${m.won?'<span class="res-badge">Won</span>':''}</div><div class="gc">You played ${g.t}<span>${esc(m.detail)} · tap to play again</span></div></button>`}
 function msgRender(){
   $('stack').innerHTML=['mom','dad','jess'].map(id=>av(id)).join('');
-  $('chat').innerHTML=chatLog.map(m=>m.k==='t'?`<div class="from">${FAM[m.from].n}</div><div class="bub in">${esc(m.text)}</div>`:bubble(m)).join('');
+  let prev=null;
+  $('chat').innerHTML=chatLog.map(m=>{const who=(m.k==='t'||m.k==='typing')&&prev!==m.from?`<div class="from">${FAM[m.from].n}</div>`:'';prev=(m.k==='t'||m.k==='typing')?m.from:null;
+    if(m.k==='t')return who+`<div class="bub in">${esc(m.text)}</div>`;
+    if(m.k==='typing')return who+`<div class="typing" aria-label="${FAM[m.from].n} is typing"><i></i><i></i><i></i></div>`;
+    if(m.k==='tap')return `<div class="taps">${esc(m.text)}</div>`;
+    if(m.k==='r')return result(m);
+    return bubble(m)}).join('');
   $('dgrid').innerHTML=GAMES.map((g,i)=>`<button class="dt" data-send="${g.id}" aria-label="Send ${g.t}"><div class="sq" style="--c:${g.c}">${st.played[g.id]?'<span class="ck">&#10003;</span>':''}<svg viewBox="0 0 200 170" class="a-${AN[g.id]}" style="animation-delay:-${(i*.37).toFixed(2)}s" aria-hidden="true">${ART[g.id]}</svg></div>${g.t}</button>`).join('');
   const c=$('chat');c.scrollTop=c.scrollHeight;
 }
-function msgOpen(){msgRender();$('msgv').hidden=false;document.body.style.overflow='hidden';try{history.replaceState(null,'','#messages')}catch(e){}}
+function msgOpen(){msgRender();runChat();$('msgv').hidden=false;document.body.style.overflow='hidden';try{history.replaceState(null,'','#messages')}catch(e){}}
 function msgClose(){$('msgv').hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function sendGame(id,random){chatLog.push({k:'g',from:'you',id,random});msgRender()}
-$('toMsg').onclick=msgOpen;$('msgBack').onclick=msgClose;
+$('toMsg').onclick=msgOpen;badge();$('msgBack').onclick=msgClose;
 $('rand').onclick=()=>{const pool=GAMES.filter(g=>!st.played[g.id]);const pick=(pool.length?pool:GAMES)[Math.floor(Math.random()*(pool.length||GAMES.length))];sendGame(pick.id,true)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-send]');if(t){sendGame(t.dataset.send);return}const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
 hub();
