@@ -1,4 +1,4 @@
-<title>fam Game Night</title>
+<title>fam: board games with your family!</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:10px}
 .brand{font:400 44px/1 'Lilita One',Nunito,sans-serif;letter-spacing:.01em}
+.brand small{display:block;font:800 14px/1.2 Nunito,sans-serif;letter-spacing:0;color:#b9b9c0;margin-top:4px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#2c2c30;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .chip svg{width:18px;height:18px}
@@ -207,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 </style>
 
 <header class="top band">
-  <div class="brand">fam</div>
+  <div class="brand">fam<small>board games with your family!</small></div>
   <div class="chips">
     <span class="chip" title="Family streak"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ffb21e" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg>12-day streak</span>
     <span class="chip" id="rollChip"></span>
