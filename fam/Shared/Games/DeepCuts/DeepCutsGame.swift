@@ -5,7 +5,7 @@ import SwiftUI
 enum DeepCutsGame {
     static let info = GameInfo(
         id: .deepCuts,
-        title: "Deep Cuts",
+        title: "Krillion",
         tagline: "The rarer the answer, the deeper you dive.",
         symbol: "water.waves",
         tint: HF.Palette.deepCuts,

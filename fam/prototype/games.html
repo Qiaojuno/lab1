@@ -152,6 +152,48 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .shake{animation:sh .5s}
 @keyframes sh{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 .hide{display:none!important}
+#msgv{position:fixed;inset:0;z-index:4;background:#111;display:flex;justify-content:center;align-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))}
+.phone{width:min(400px,100%);height:min(840px,100%);background:#fff;border-radius:40px;border:7px solid #000;overflow:hidden;display:flex;flex-direction:column;color:#111;font:500 16px/1.3 -apple-system,system-ui,Nunito,sans-serif}
+.sbar{display:flex;justify-content:space-between;padding:10px 24px 2px;font-weight:700;font-size:14px;background:#f7f7f9}
+.ihead{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 8px;border-bottom:1px solid #e3e3e8;position:relative;background:#f7f7f9;font-size:13px}
+.ihead .bk{position:absolute;left:8px;top:6px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.stack{display:flex;padding-left:8px}.stack .av{width:32px;height:32px;margin-left:-8px;border-width:2px;font-size:13px}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.chat>*{flex:none}
+.bub{max-width:76%;padding:8px 13px;border-radius:19px;font-size:16px}
+.bub.in{background:#e9e9eb;align-self:flex-start}
+.from{font-size:11px;color:#8e8e93;margin:6px 0 0 12px}
+.gb{align-self:flex-start;width:min(250px,78%);border-radius:19px;overflow:hidden;border:1px solid #d1d1d6;background:#f2f2f7;padding:0;text-align:left;color:#111;font:inherit}
+.gb.me{align-self:flex-end}
+.gb .gi{background:var(--c);aspect-ratio:1.6;display:grid;place-items:center;position:relative}
+.gb .gi svg{height:88%}
+.gb .gi .tag{position:absolute;left:8px;top:8px;font:400 14px 'Lilita One',sans-serif;background:#fff;border:2px solid #1b1b1b;border-radius:8px;padding:1px 7px}
+.gb .gc{padding:8px 12px;font-weight:700;font-size:15px}
+.gb .gc span{display:block;font-weight:500;font-size:13px;color:#6e6e73}
+.ibar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #e3e3e8;background:#f7f7f9}
+.appic{width:34px;height:34px;border-radius:9px;background:var(--go);border:2px solid #1b1b1b;display:grid;place-items:center;font:400 13px 'Lilita One',sans-serif;color:#1b1b1b;flex:none}
+.ifield{flex:1;border:1px solid #c7c7cc;border-radius:18px;padding:7px 12px;color:#8e8e93;background:#fff}
+.drawer{height:48%;min-height:300px;background:#d3d5db;display:flex;flex-direction:column}
+.dtop{display:flex;align-items:center;gap:8px;padding:10px 12px 8px}
+.dtop b{font:400 24px 'Lilita One',sans-serif;color:#1b1b1b;flex:1}
+.dtop .chip{background:#fff;color:#1b1b1b;font-size:13px;padding:4px 10px}
+.rand{font:400 16px 'Lilita One',sans-serif;background:var(--go);border:3px solid #1b1b1b;border-radius:12px;padding:7px 12px;box-shadow:0 3px 0 #1b1b1b;display:flex;gap:6px;align-items:center;color:#1b1b1b;min-height:44px}
+.rand svg{width:20px;height:20px}
+.dgrid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:4px 12px 18px;align-content:start}
+.dt{background:none;border:0;padding:0;display:flex;flex-direction:column;gap:5px;align-items:center;color:#1b1b1b;font:800 13px/1.1 Nunito,sans-serif}
+.dt .sq{width:100%;aspect-ratio:1;border-radius:14px;background:var(--c);border:3px solid #1b1b1b;display:grid;place-items:center;overflow:hidden;position:relative}
+.dt .sq svg{width:104%;transform-origin:50% 50%}
+.dt .ck{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#7bcb5b;border:2px solid #1b1b1b;display:grid;place-items:center;color:#1b1b1b;font-size:12px}
+.dt:active .sq{transform:scale(.96)}
+.a-bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7%)}}
+.a-wig{animation:wig 1.4s ease-in-out infinite}@keyframes wig{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.a-roll{animation:roll 1.8s cubic-bezier(.3,.7,.4,1) infinite}@keyframes roll{30%{transform:rotate(-22deg) translateY(-10%)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}
+.a-pop{animation:popl 1.8s ease-in-out infinite}@keyframes popl{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(.95)}45%{transform:scale(1)}}
+.a-sink{animation:sink 2.4s ease-in-out infinite}@keyframes sink{0%,100%{transform:translateY(-9%)}50%{transform:translateY(9%)}}
+.a-flip{animation:flip 2s ease-in-out infinite}@keyframes flip{0%,55%,100%{transform:scaleY(1)}65%{transform:scaleY(.08)}75%{transform:scaleY(1)}}
+.msgbtn{background:var(--go);color:#1b1b1b;border:3px solid #1b1b1b;font:400 15px 'Lilita One',sans-serif;border-radius:999px;padding:5px 12px}
+@media(prefers-reduced-motion:reduce){[class^="a-"]{animation:none!important}}
+
 </style>
 
 <header class="top band">
@@ -159,6 +201,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   <div class="chips">
     <span class="chip" title="Family streak"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ffb21e" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg>12-day streak</span>
     <span class="chip" id="rollChip"></span>
+    <button class="msgbtn" id="toMsg">See it in Messages</button>
   </div>
 </header>
 
@@ -178,6 +221,16 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   <p class="note band">Prototype. Family answers, scores and the board are sample data; photos never leave this device.</p>
 </main>
 
+
+<div id="msgv" hidden>
+  <div class="phone" role="region" aria-label="fam inside Messages">
+    <div class="sbar"><span>9:41</span><span>100%</span></div>
+    <div class="ihead"><button class="bk" id="msgBack" aria-label="Back"><svg width="14" height="24" viewBox="0 0 14 24"><path d="M12 2 2 12l10 10" fill="none" stroke="#007aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="stack" id="stack"></div><span>Mom, Dad &amp; Jess</span></div>
+    <div class="chat" id="chat"></div>
+    <div class="ibar"><span class="appic">fam</span><div class="ifield">iMessage</div></div>
+    <div class="drawer"><div class="dtop"><b>fam</b><span class="chip">12-day streak</span><button class="rand" id="rand"><svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff" stroke="#1b1b1b" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#1b1b1b"/><circle cx="20" cy="20" r="4" fill="#1b1b1b"/><circle cx="28" cy="28" r="4" fill="#1b1b1b"/></svg>Random</button></div><div class="dgrid" id="dgrid"></div></div>
+  </div>
+</div>
 <div id="play" hidden>
   <div class="ptop band">
     <button class="back" id="back" aria-label="Back to games"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -250,8 +303,8 @@ const GAMES=[
  {id:'nocap',cat:1,t:'No Cap',c:'#ffd23f',sub:'Kids guess 90s slang today',play:nocap},
  {id:'dice',cat:2,t:'Lucky Five',c:'#ff6b5e',sub:'Same dice, three rerolls',play:dice},
  {id:'tiles',cat:2,t:'Seven Tiles',c:'#e3b370',sub:'Same 7 letters, best word',play:tiles},
- {id:'words',cat:2,t:'Firewords',c:'#7bcb5b',sub:'Five letters, six tries',play:firewords},
- {id:'deep',cat:2,t:'Deep Cuts',c:'#2b9ac4',sub:'Rarer answers dive deeper',play:deep},
+ {id:'words',cat:2,t:'Wordle',c:'#7bcb5b',sub:'Five letters, six tries',play:firewords},
+ {id:'deep',cat:2,t:'Krillion',c:'#2b9ac4',sub:'Rarer answers dive deeper',play:deep},
  {id:'then',cat:2,t:'Then vs Now',c:'#8fa8ff',sub:'Guess what it cost back then',play:thenNow},
  {id:'sketch',cat:2,t:'Sketchy',c:'#ff8a3d',sub:'Mom drew it. Guess it',play:sketch},
  {id:'emoji',cat:2,t:'Emoji Flicks',c:'#f7a1e0',sub:'Name the movie',play:emoji}
@@ -277,7 +330,7 @@ function open(id){
   P.hidden=false;P.scrollTop=0;document.body.style.overflow='hidden';chips();
   try{history.replaceState(null,'','#'+id)}catch(e){}
 }
-function close(){clearAll();$('play').hidden=true;document.body.style.overflow='';hub();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function close(){clearAll();$('play').hidden=true;hub();if(!$('msgv').hidden){msgRender();try{history.replaceState(null,'','#messages')}catch(e){}return}document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 $('back').onclick=close;$('openBoard').onclick=()=>open('board');
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.g)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('play').hidden)close()});
@@ -477,7 +530,25 @@ function board(){
   draw();
 }
 
+
+/* ---------- in Messages ---------- */
+const AN={cursed:'pop',guess:'bob',same:'bob',likely:'pop',odd:'wig',nocap:'wig',dice:'roll',tiles:'bob',words:'flip',deep:'sink',then:'wig',sketch:'wig',emoji:'pop'};
+let chatLog=[{k:'t',from:'mom',text:'Dinner was a disaster lol'},{k:'t',from:'dad',text:'We do not speak of the lasagna'},{k:'g',from:'mom',id:'same'}];
+function bubble(m){const g=GAMES.find(x=>x.id===m.id);const me=m.from==='you';
+  return `${me?'':`<div class="from">${FAM[m.from].n}</div>`}<button class="gb ${me?'me':''}" data-open="${g.id}" aria-label="Open ${g.t}"><div class="gi" style="--c:${g.c}"><span class="tag">fam</span><svg viewBox="0 0 200 170" aria-hidden="true">${ART[g.id]}</svg></div><div class="gc">${me?(m.random?`Random pick: ${g.t}`:`Let's play ${g.t}`):`${FAM[m.from].n} played ${g.t}`}<span>${me?'0 of 4 played':'1 of 4 played'} · tap to play</span></div></button>`}
+function msgRender(){
+  $('stack').innerHTML=['mom','dad','jess'].map(id=>av(id)).join('');
+  $('chat').innerHTML=chatLog.map(m=>m.k==='t'?`<div class="from">${FAM[m.from].n}</div><div class="bub in">${esc(m.text)}</div>`:bubble(m)).join('');
+  $('dgrid').innerHTML=GAMES.map((g,i)=>`<button class="dt" data-send="${g.id}" aria-label="Send ${g.t}"><div class="sq" style="--c:${g.c}">${st.played[g.id]?'<span class="ck">&#10003;</span>':''}<svg viewBox="0 0 200 170" class="a-${AN[g.id]}" style="animation-delay:-${(i*.37).toFixed(2)}s" aria-hidden="true">${ART[g.id]}</svg></div>${g.t}</button>`).join('');
+  const c=$('chat');c.scrollTop=c.scrollHeight;
+}
+function msgOpen(){msgRender();$('msgv').hidden=false;document.body.style.overflow='hidden';try{history.replaceState(null,'','#messages')}catch(e){}}
+function msgClose(){$('msgv').hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function sendGame(id,random){chatLog.push({k:'g',from:'you',id,random});msgRender()}
+$('toMsg').onclick=msgOpen;$('msgBack').onclick=msgClose;
+$('rand').onclick=()=>{const pool=GAMES.filter(g=>!st.played[g.id]);const pick=(pool.length?pool:GAMES)[Math.floor(Math.random()*(pool.length||GAMES.length))];sendGame(pick.id,true)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-send]');if(t){sendGame(t.dataset.send);return}const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
 hub();
-const h=location.hash.slice(1);if(h&&(h==='board'||GAMES.some(x=>x.id===h)))open(h);
+const h=location.hash.slice(1);if(h==='messages')msgOpen();else if(h&&(h==='board'||GAMES.some(x=>x.id===h)))open(h);
 }
 </script>

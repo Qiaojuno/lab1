@@ -29,14 +29,20 @@ enum GamePicker {
 }
 
 enum RoundFactory {
-    static func roundID(threadID: String, day: String, slot: Int) -> String {
-        "\(threadID).\(day).\(slot)"
+    /// Random rounds: `thread.day.slot`, so two phones starting the same slot converge.
+    /// Rounds picked from the menu also carry the game (`thread.day.game.slot`), so two phones
+    /// that pick different games at the same moment never share a round ID.
+    static func roundID(threadID: String, day: String, slot: Int, game: GameID? = nil) -> String {
+        guard let game else { return "\(threadID).\(day).\(slot)" }
+        return "\(threadID).\(day).\(game.rawValue).\(slot)"
     }
 
-    static func makeRound(threadID: String, day: String, slot: Int, family: FamilyState) -> RoundState {
+    /// `game` nil = the seeded, like-weighted random pick.
+    static func makeRound(threadID: String, day: String, slot: Int, family: FamilyState,
+                          game: GameID? = nil) -> RoundState {
         RoundState(threadID: threadID,
-                   roundID: roundID(threadID: threadID, day: day, slot: slot),
+                   roundID: roundID(threadID: threadID, day: day, slot: slot, game: game),
                    day: day,
-                   gameID: GamePicker.pick(family: family, threadID: threadID, day: day, slot: slot))
+                   gameID: game ?? GamePicker.pick(family: family, threadID: threadID, day: day, slot: slot))
     }
 }

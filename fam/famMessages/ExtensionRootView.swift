@@ -133,48 +133,110 @@ private struct CompactRoundCard: View {
     }
 }
 
-// MARK: - Home (opened from the + menu)
+// MARK: - Game menu (opened from the + menu)
 
+/// GamePigeon-style drawer: a grid of looping game previews, plus a random pick.
+/// Works in the compact panel; tapping a tile expands and starts that game.
 private struct ChatHomeView: View {
     let model: ExtensionModel
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: HF.Space.s), count: 3)
 
     var body: some View {
+        let myID = FamStore.shared.data.myID
         let todays = model.todaysRounds
-        let unfinished = todays.contains { $0.entries[FamStore.shared.data.myID] == nil }
-        VStack(alignment: .leading, spacing: HF.Space.m) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("fam")
-                    .font(HF.Typeface.screenTitle)
-                    .foregroundStyle(HF.Palette.textPrimary)
-                Spacer()
-                StreakBadge(value: model.streak, title: model.family.streakMode.title)
-            }
-            HFCard {
-                VStack(alignment: .leading, spacing: HF.Space.s) {
-                    Text(headline(todays: todays, unfinished: unfinished))
-                        .font(HF.Typeface.cardCopy)
+        let waiting = todays.filter { $0.entries[myID] == nil }
+        let playedToday = Set(todays.filter { $0.entries[myID] != nil }.map(\.gameID))
+        ScrollView {
+            VStack(alignment: .leading, spacing: HF.Space.m) {
+                HStack(alignment: .center, spacing: HF.Space.s) {
+                    Text("fam")
+                        .font(HF.Typeface.screenTitle)
                         .foregroundStyle(HF.Palette.textPrimary)
-                    Text("Everyone plays on their own time. Results unlock once you've played.")
-                        .font(HF.Typeface.caption)
-                        .foregroundStyle(HF.Palette.textSecondary)
+                    Spacer(minLength: HF.Space.s)
+                    StreakBadge(value: model.streak, title: model.family.streakMode.title)
+                }
+                ForEach(waiting, id: \.roundID) { round in
+                    WaitingRow(info: GameCatalog.info(round.gameID)) { model.resume(round) }
+                }
+                Button { model.playRandom() } label: {
+                    Label("Random game", systemImage: "dice.fill")
+                }
+                .buttonStyle(HFPrimaryButtonStyle())
+                LazyVGrid(columns: columns, spacing: HF.Space.m) {
+                    ForEach(model.menuGames) { id in
+                        Button { model.play(id) } label: {
+                            GameMenuTile(info: GameCatalog.info(id), playedToday: playedToday.contains(id))
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
-            Button(buttonTitle(todays: todays, unfinished: unfinished)) { model.startToday() }
-                .buttonStyle(HFPrimaryButtonStyle())
-            Spacer(minLength: 0)
+            .padding(HF.Space.m)
         }
-        .padding(HF.Space.m)
+        .scrollIndicators(.hidden)
     }
+}
 
-    private func headline(todays: [RoundState], unfinished: Bool) -> String {
-        if todays.isEmpty { return "No game yet today." }
-        if unfinished { return "Today's game is waiting for you." }
-        return "You've played today's games."
+/// One square in the menu: the looping preview on the game's colour, name underneath.
+private struct GameMenuTile: View {
+    let info: GameInfo
+    let playedToday: Bool
+
+    var body: some View {
+        VStack(spacing: 6) {
+            GamePreview(id: info.id, tint: info.tint)
+                .aspectRatio(1, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(Color.black, lineWidth: 3)
+                )
+                .overlay(alignment: .topTrailing) {
+                    if playedToday {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(.white, HF.Palette.success)
+                            .padding(6)
+                    }
+                }
+            Text(info.title)
+                .font(.system(size: 14, weight: .heavy, design: .rounded))
+                .foregroundStyle(HF.Palette.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(playedToday ? "\(info.title), played today" : info.title)
+        .accessibilityAddTraits(.isButton)
     }
+}
 
-    private func buttonTitle(todays: [RoundState], unfinished: Bool) -> String {
-        if todays.isEmpty { return "Start today's game" }
-        if unfinished { return "Play today's game" }
-        return "Play a bonus game"
+/// "Waiting for you": a round someone started that I haven't played yet.
+private struct WaitingRow: View {
+    let info: GameInfo
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: HF.Space.s) {
+                Image(systemName: info.symbol)
+                    .font(.system(size: 16, weight: .semibold))
+                    .frame(width: 32, height: 32)
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(info.tint))
+                Text("\(info.title) is waiting for you")
+                    .font(HF.Typeface.bodyBold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(HF.Typeface.caption)
+            }
+            .foregroundStyle(HF.Palette.textPrimary)
+            .padding(.horizontal, HF.Space.m)
+            .frame(minHeight: HF.minTap)
+            .background(RoundedRectangle(cornerRadius: HF.Radius.control, style: .continuous).fill(HF.Palette.surface))
+        }
+        .buttonStyle(.plain)
     }
 }

@@ -117,7 +117,7 @@ final class FamStore {
 
     /// Union of entries; my own entry and my own reactions always come from this phone.
     static func mergeRounds(cached: RoundState?, incoming: RoundState, myID: String) -> RoundState {
-        guard let cached, cached.roundID == incoming.roundID else { return incoming }
+        guard let cached, cached.roundID == incoming.roundID, cached.gameID == incoming.gameID else { return incoming }
         var out = incoming
         for (id, entry) in cached.entries where out.entries[id] == nil || id == myID {
             out.entries[id] = entry

@@ -5,7 +5,7 @@ import SwiftUI
 enum FirewordsGame {
     static let info = GameInfo(
         id: .firewords,
-        title: "Firewords",
+        title: "Wordle",
         tagline: "Crack today's five letters.",
         symbol: "textformat.abc",
         tint: HF.Palette.firewords,

@@ -77,8 +77,27 @@ final class ExtensionModel {
         return thread.rounds.values.filter { $0.day == today }.sorted { $0.roundID < $1.roundID }
     }
 
-    /// Start (or resume) today's game in this chat. The bubble goes out when I finish my turn.
-    func startToday() {
+    /// The menu's tiles: games the family has switched on, in catalog order.
+    var menuGames: [GameID] {
+        let on = family.enabledGames.isEmpty ? GameID.allCases : family.enabledGames
+        return GameID.allCases.filter { on.contains($0) }
+    }
+
+    /// A tile in the menu: resume today's unfinished round of that game, or start a new one.
+    func play(_ game: GameID) { begin(game: game) }
+
+    /// "Random game": the seeded, like-weighted pick.
+    func playRandom() { begin(game: nil) }
+
+    /// Back into a round I haven't finished (the "waiting for you" row).
+    func resume(_ round: RoundState) {
+        lastSent = round
+        session = makeSession(round)
+        requestExpand()
+    }
+
+    /// The bubble goes out when I finish my turn.
+    private func begin(game: GameID?) {
         let thread = store.thread(threadID)
         let tid = thread?.threadID ?? UUID().uuidString
         let today = DayKey.today()
@@ -88,16 +107,21 @@ final class ExtensionModel {
         var fam = FamilyLedger.fold(thread?.family ?? family, rounds: knownRounds, participants: participants)
         let todays = todaysRounds
 
-        if let unfinished = todays.first(where: { $0.entries[myID] == nil }) {
+        if let game, let unfinished = todays.first(where: { $0.gameID == game && $0.entries[myID] == nil }) {
             threadID = tid
             family = fam
-            lastSent = unfinished
-            session = makeSession(unfinished)
-            requestExpand()
+            resume(unfinished)
             return
         }
 
-        let round = RoundFactory.makeRound(threadID: tid, day: today, slot: todays.count, family: fam)
+        let round = RoundFactory.makeRound(threadID: tid, day: today, slot: todays.count, family: fam, game: game)
+        if let known = thread?.rounds[round.roundID], known.gameID == round.gameID {
+            // Another phone already started this exact round: join it instead of starting over.
+            threadID = tid
+            family = fam
+            resume(known)
+            return
+        }
         fam.recentGames.append(round.gameID)
         fam.recentGames = Array(fam.recentGames.suffix(6))
         threadID = tid
